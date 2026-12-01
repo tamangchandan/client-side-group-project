@@ -1,0 +1,117 @@
+/* Base styles: colours, typography, and shared defaults. */
+
+:root {
+  --ink: #17352f;
+  --muted: #58716b;
+  --green: #145b4b;
+  --green2: #217761;
+  --lime: #d9f26a;
+  --cream: #f7f8f2;
+  --white: #fff;
+  --line: #dce5dc;
+  --shadow: 0 16px 50px #17352f14;
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    16px/1.65 'Segoe UI',
+    Arial,
+    sans-serif;
+  background-image: linear-gradient(120deg, #fbfcf8d9 0%, #f3f8f2d9 55%, #edf5ecd9 100%), url('../images/bg-pattern.jpg');
+  background-size:
+    cover,
+    96px 96px;
+  background-attachment: fixed;
+}
+
+body:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 90% 5%, #d9f26a2e, transparent 40%), radial-gradient(ellipse at 5% 45%, #a9d8cb25, transparent 36%);
+  transition: opacity 0.5s;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 6.3vw, 5.6rem);
+  margin: 0.2em 0 0.25em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  margin: 0.15em 0 0.5em;
+}
+
+h3 {
+  font-size: 1.35rem;
+  margin: 0.3em 0 0.5em;
+}
+
+p {
+  margin: 0.45em 0 1em;
+  color: var(--muted);
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-color: #799b2f;
+}
+
+button {
+  cursor: pointer;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  background: #fff;
+  padding: 12px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 12px;
+}

@@ -1,11 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Back community-led projects creating a healthier planet." />
+    <title>EarthKind Foundation — Give with impact</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/features.css" />
+    <script defer src="js/jquery.min.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <img src="images/favicon.svg" alt="" />
+          <span>EarthKind Foundation</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a aria-current="page" href="index.html">Home</a>
+          <a href="html/causes.html">Causes</a>
+          <a href="html/impact-map.html">Impact map</a>
+          <a href="html/donate.html">Donate</a>
+        </nav>
+        <div class="auth-links"></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Small acts. Lasting change.</p>
+            <h1>
+              A brighter future starts with
+              <em>all of us.</em>
+            </h1>
+            <p class="lead">
+              Find a cause you believe in and help community-led projects protect our planet and the people who call it home.
+            </p>
+            <div class="button-row">
+              <a class="button button-primary" href="html/causes.html">
+                Explore the causes
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button button-outline" href="html/impact-map.html">See our impact</a>
+            </div>
+            <div class="stat-strip">
+              <article>
+                <strong data-count="127" data-suffix="K+">127K+</strong>
+                <span>supporters worldwide</span>
+              </article>
+              <article>
+                <strong data-count="42">42</strong>
+                <span>countries reached</span>
+              </article>
+              <article>
+                <strong data-count="5.2" data-prefix="$" data-suffix="M">$5.2M</strong>
+                <span>community giving</span>
+              </article>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="images/shoreline.jpg" alt="" />
+            <div class="float-note">
+              <strong>One generous choice</strong>
+              can ripple around the world.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">A place to begin</p>
+            <h2>Meet the causes moving us forward.</h2>
+            <p>Every campaign connects your generosity to practical, measurable work on the ground.</p>
+          </div>
+          <div class="cause-grid" data-featured></div>
+          <div class="button-row">
+            <a class="button button-outline" href="html/causes.html">See all campaigns</a>
+          </div>
+        </div>
+      </section>
+      <section class="section-sm">
+        <div class="container split-band">
+          <div>
+            <p class="eyebrow">Your impact, made visible</p>
+            <h2>Follow each project from the first step to lasting change.</h2>
+            <p>Explore active project sites and the people making progress in their communities.</p>
+          </div>
+          <a class="button button-primary" href="html/impact-map.html">Explore the impact map ↗</a>
+        </div>
+      </section>
+    </main>
+    <dialog class="confirm-dialog" id="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-description">
+      <button class="dialog-close" type="button" aria-label="Close confirmation" data-close-dialog>×</button>
+      <p class="eyebrow">Account</p>
+      <h2 id="logout-title">Log out?</h2>
+      <p id="logout-description">Are you sure you want to log out of your EarthKind account?</p>
+      <div class="button-row">
+        <button class="button button-outline" type="button" data-cancel-logout>Stay signed in</button>
+        <button class="button button-primary" type="button" data-confirm-logout>Log out</button>
+      </div>
+    </dialog>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="index.html">
+              <img src="images/favicon.svg" alt="" />
+              <span>EarthKind Foundation</span>
+            </a>
+            <p>Backing people building a healthier planet.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="html/causes.html">Causes</a>
+            <a href="html/donate.html">Donate</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            ©
+            <span data-year></span>
+            EarthKind Foundation · Community-led giving
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
