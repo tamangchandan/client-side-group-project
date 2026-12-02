@@ -1,1 +1,0 @@
-console.log("JavaScript linked and working!, Will update it soon...");
