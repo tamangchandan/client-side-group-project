@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore Causes — EarthKind Foundation</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../images/favicon.png" type="image/png" />
+    <link rel="shortcut icon" href="../images/favicon.ico" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/features.css" />
+    <script defer src="../js/jquery.min.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="../index.html">
+          <img src="../images/favicon.svg" alt="" />
+          <span>EarthKind Foundation</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../index.html">Home</a>
+          <a aria-current="page" href="causes.html">Causes</a>
+          <a href="impact-map.html">Impact map</a>
+          <a href="donate.html">Donate</a>
+        </nav>
+        <div class="auth-links"></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Choose your ripple</p>
+          <h1>Causes worth showing up for.</h1>
+          <p class="lead">
+            Discover community-led campaigns for cleaner oceans, thriving forests, safe water, and protected wildlife. Open each
+            card to explore its milestones and funding plan.
+          </p>
+        </div>
+      </section>
+      <section class="section-sm">
+        <div class="container">
+          <div class="filters">
+            <label class="field" for="cause-search">
+              Search campaigns
+              <input id="cause-search" type="search" placeholder="Try “water” or “coast”" />
+            </label>
+            <label class="field" for="cause-filter">
+              Category
+              <select id="cause-filter">
+                <option value="all">All categories</option>
+                <option>Oceans</option>
+                <option>Forests</option>
+                <option>Clean water</option>
+                <option>Wildlife</option>
+              </select>
+            </label>
+          </div>
+          <div id="cause-list" class="cause-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <dialog class="confirm-dialog" id="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-description">
+      <button class="dialog-close" type="button" aria-label="Close confirmation" data-close-dialog>×</button>
+      <p class="eyebrow">Account</p>
+      <h2 id="logout-title">Log out?</h2>
+      <p id="logout-description">Are you sure you want to log out of your EarthKind account?</p>
+      <div class="button-row">
+        <button class="button button-outline" type="button" data-cancel-logout>Stay signed in</button>
+        <button class="button button-primary" type="button" data-confirm-logout>Log out</button>
+      </div>
+    </dialog>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="../index.html">
+              <img src="../images/favicon.svg" alt="" />
+              <span>EarthKind Foundation</span>
+            </a>
+            <p>Backing people building a healthier planet.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="impact-map.html">Impact map</a>
+            <a href="donate.html">Donate</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            ©
+            <span data-year></span>
+            EarthKind Foundation · Community-led giving
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

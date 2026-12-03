@@ -1,0 +1,45 @@
+/* Dynamic progress indicators, map positions, and page details. */
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #83b05d, var(--green2));
+  transition: width 0.8s ease;
+}
+
+.progress-fill.is-filled {
+  width: var(--target-width);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
+  max-width: 1000px;
+}
+
+.milestone-detail li {
+  animation: entry-in 0.35s ease both;
+}
+
+.milestone-detail li:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.milestone-detail li:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+dialog.confirm-dialog {
+  width: min(430px, calc(100% - 32px));
+  padding: 34px;
+}
+
+.confirm-dialog h2 {
+  font-size: 2rem;
+  margin-top: 18px;
+}
+
+.confirm-dialog .button-row {
+  margin-top: 24px;
+}
