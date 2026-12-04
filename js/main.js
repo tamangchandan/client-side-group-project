@@ -107,7 +107,7 @@ $(function () {
       }
     );
   });
-});
+
  // Campaign search and progressive impact details.
   if ($('#cause-list').length) {
     const renderCampaignResults = () => {
@@ -294,3 +294,4 @@ $(function () {
       );
     }
   }
+});
