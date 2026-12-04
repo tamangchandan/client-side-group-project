@@ -204,3 +204,93 @@ $(function () {
       }
     });
   }
+  // Member sign-in and registration.
+  if ($('#login-form').length) {
+    $('.fill-account').on('click', function () {
+      $('#login-email').val($(this).data('email'));
+      $('#login-password').val($(this).data('password'));
+    });
+    $('#login-form').on('submit', function (e) {
+      e.preventDefault();
+      let d = data(),
+        u = d.users.find(
+          (x) =>
+            x.email.toLowerCase() === $('#login-email').val().trim().toLowerCase() && x.password === $('#login-password').val()
+        );
+      if (!u) {
+        $('#login-status').text('Email or password is incorrect.');
+        return;
+      }
+      store.login(u);
+      location.href = page(u.role === 'admin' ? 'admin' : 'dashboard');
+    });
+  }
+  $('#register-form').on('submit', function (e) {
+    e.preventDefault();
+    let d = data(),
+      name = $('#register-name').val().trim(),
+      email = $('#register-email').val().trim().toLowerCase(),
+      password = $('#register-password').val();
+    if (d.users.some((u) => u.email.toLowerCase() === email)) {
+      $('#register-status').text('An account already exists with this email.');
+      return;
+    }
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
+      $('#register-status').text('Enter a name, valid email, and password of at least six characters.');
+      return;
+    }
+    let u = { id: 'user-' + Date.now(), name, email, password, role: 'user' };
+    d.users.push(u);
+    store.save(d);
+    store.login(u);
+    location.href = page('dashboard');
+  });
+  function requireRole(role) {
+    let u = store.current();
+    if (!u) {
+      location.href = page('login');
+      return null;
+    }
+    if (role === 'admin' && u.role !== 'admin') {
+      location.href = page('dashboard');
+      return null;
+    }
+    return u;
+  }
+  // Member contribution history.
+  if ($('#dashboard-root').length) {
+    let u = requireRole('user');
+    if (u) {
+      let gifts = data().donations.filter((g) => g.email.toLowerCase() === u.email.toLowerCase()),
+        total = gifts.reduce((a, g) => a + g.amount, 0),
+        ids = new Set(gifts.map((g) => g.campaignId));
+      $('#welcome-name').text(u.name);
+      $('#dashboard-stats').html(html`
+        <article class="stat-card">
+          <span>Total donated</span>
+          <strong>${money(total)}</strong>
+        </article>
+        <article class="stat-card">
+          <span>Causes supported</span>
+          <strong>${ids.size}</strong>
+        </article>
+        <article class="stat-card">
+          <span>Gifts made</span>
+          <strong>${gifts.length}</strong>
+        </article>
+      `);
+      $('#user-donations').html(
+        gifts
+          .map(
+            (g) => html`
+              <tr>
+                <td>${esc(g.date)}</td>
+                <td>${esc(campaigns().find((c) => c.id === g.campaignId)?.name || 'Campaign')}</td>
+                <td>${money(g.amount)}</td>
+              </tr>
+            `
+          )
+          .join('') || '<tr><td colspan="3">Your donation history will appear here.</td></tr>'
+      );
+    }
+  }
