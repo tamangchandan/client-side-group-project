@@ -15,7 +15,7 @@
         summary: 'Remove plastic from our oceans and restore thriving coastlines.',
         icon: '🌊',
         milestones: [
-          '1 lb of trash removed for every dollar raised',
+          '1 lb of trash removed for every pound raised',
           'Community cleanups across 40 coastlines',
           'Plastic-free education in coastal schools',
         ],

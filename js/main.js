@@ -6,9 +6,9 @@ $(function () {
   const page = (name) => `${inHtmlFolder ? '' : 'html/'}${name}.html`;
   const homePage = inHtmlFolder ? '../index.html' : 'index.html';
   const money = (n) =>
-    new Intl.NumberFormat('en-US', {
+    new Intl.NumberFormat('en-GB', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'GBP',
       maximumFractionDigits: 0,
     }).format(Number(n) || 0);
   const esc = (s) =>
