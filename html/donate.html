@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Give with Impact — EarthKind Foundation</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../images/favicon.png" type="image/png" />
+    <link rel="shortcut icon" href="../images/favicon.ico" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/features.css" />
+    <script defer src="../js/jquery.min.js"></script>
+    <script defer src="../js/storage.js"></script>
+    <script defer src="../js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="../index.html">
+          <img src="../images/favicon.svg" alt="" />
+          <span>EarthKind Foundation</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../index.html">Home</a>
+          <a href="causes.html">Causes</a>
+          <a href="impact-map.html">Impact map</a>
+          <a aria-current="page" href="donate.html">Donate</a>
+        </nav>
+        <div class="auth-links"></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">A little goes a long way</p>
+          <h1>Make your support count.</h1>
+          <p class="lead">Choose a campaign and an amount to support the work that matters to you.</p>
+        </div>
+      </section>
+      <section class="section-sm">
+        <div class="container form-layout">
+          <form id="donation-form" class="panel" novalidate>
+            <fieldset>
+              <legend>Your gift</legend>
+              <div class="field">
+                <label for="foundation">
+                  Selected foundation
+                  <span aria-hidden="true">*</span>
+                </label>
+                <select id="foundation" aria-required="true" aria-describedby="foundation-error">
+                  <option value="seas">Team Seas</option>
+                  <option value="trees">Team Trees</option>
+                  <option value="water">Global Clean Water Initiative</option>
+                  <option value="wildlife">Wildlife Rescue Fund</option>
+                </select>
+                <span class="field-error" id="foundation-error"></span>
+              </div>
+              <div class="field">
+                <label for="amount">
+                  Donation amount (USD)
+                  <span aria-hidden="true">*</span>
+                </label>
+                <div class="quick-amounts">
+                  <button type="button" class="quick-amount" data-amount="25" aria-pressed="false">$25</button>
+                  <button type="button" class="quick-amount" data-amount="50" aria-pressed="false">$50</button>
+                  <button type="button" class="quick-amount" data-amount="100" aria-pressed="false">$100</button>
+                  <button type="button" class="quick-amount" data-amount="250" aria-pressed="false">$250</button>
+                </div>
+                <input
+                  id="amount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Or enter a custom amount"
+                  aria-required="true"
+                  aria-describedby="amount-error" />
+                <span class="field-error" id="amount-error"></span>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="field">
+                <label for="supporter">
+                  Supporter name
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input id="supporter" autocomplete="name" aria-required="true" aria-describedby="supporter-error" />
+                <span class="field-error" id="supporter-error"></span>
+              </div>
+              <div class="field">
+                <label for="email">
+                  Email address
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input id="email" type="email" autocomplete="email" aria-required="true" aria-describedby="email-error" />
+                <span class="field-error" id="email-error"></span>
+              </div>
+              <div class="field">
+                <label for="message">
+                  Message
+                  <span class="muted">(optional)</span>
+                </label>
+                <textarea id="message" maxlength="500" placeholder="Share a note with the campaign"></textarea>
+                <span class="field-error" id="message-error"></span>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Payment details</legend>
+              <p class="muted">Enter the details associated with your payment card.</p>
+              <div class="field">
+                <label for="cardholder">
+                  Cardholder name
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input id="cardholder" autocomplete="cc-name" aria-required="true" aria-describedby="cardholder-error" />
+                <span class="field-error" id="cardholder-error"></span>
+              </div>
+              <div class="field">
+                <label for="cardnumber">
+                  Card number
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="cardnumber"
+                  inputmode="numeric"
+                  autocomplete="cc-number"
+                  maxlength="19"
+                  placeholder="1234 5678 9012 3456"
+                  aria-required="true"
+                  aria-describedby="cardnumber-error" />
+                <span class="field-error" id="cardnumber-error"></span>
+              </div>
+              <div class="filters">
+                <div class="field">
+                  <label for="expiry">
+                    Expiry (MM/YY)
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="expiry"
+                    inputmode="numeric"
+                    autocomplete="cc-exp"
+                    placeholder="MM/YY"
+                    maxlength="5"
+                    aria-required="true"
+                    aria-describedby="expiry-error" />
+                  <span class="field-error" id="expiry-error"></span>
+                </div>
+                <div class="field">
+                  <label for="cvv">
+                    CVV
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="cvv"
+                    inputmode="numeric"
+                    autocomplete="cc-csc"
+                    maxlength="4"
+                    aria-required="true"
+                    aria-describedby="cvv-error" />
+                  <span class="field-error" id="cvv-error"></span>
+                </div>
+              </div>
+              <div class="card-preview" aria-hidden="true">
+                <span>EarthKind Foundation · Giving account</span>
+                <strong id="preview-number">•••• •••• •••• ••••</strong>
+                <span id="preview-name">YOUR NAME</span>
+              </div>
+            </fieldset>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">Complete contribution</button>
+          </form>
+          <aside>
+            <section class="panel">
+              <p class="eyebrow">Your kindness in action</p>
+              <h2>Every gift adds up.</h2>
+              <p>Choose an amount that feels right. Every contribution helps our partners create lasting change.</p>
+              <a href="causes.html" class="text-link">Explore campaign details ↗</a>
+            </section>
+            <section class="panel section-sm">
+              <p class="eyebrow">Community of care</p>
+              <h3>Live supporter wall</h3>
+              <div id="supporter-wall" class="donor-list" aria-live="polite"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <dialog id="receipt-dialog" aria-labelledby="receipt-title">
+        <button class="dialog-close" type="button" aria-label="Close receipt" data-close-dialog>×</button>
+        <p class="eyebrow">Thank you</p>
+        <h2 id="receipt-title">Your contribution receipt</h2>
+        <div id="receipt-content"></div>
+        <button class="button button-primary" type="button" data-close-dialog>Done</button>
+      </dialog>
+    </main>
+    <dialog class="confirm-dialog" id="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-description">
+      <button class="dialog-close" type="button" aria-label="Close confirmation" data-close-dialog>×</button>
+      <p class="eyebrow">Account</p>
+      <h2 id="logout-title">Log out?</h2>
+      <p id="logout-description">Are you sure you want to log out of your EarthKind account?</p>
+      <div class="button-row">
+        <button class="button button-outline" type="button" data-cancel-logout>Stay signed in</button>
+        <button class="button button-primary" type="button" data-confirm-logout>Log out</button>
+      </div>
+    </dialog>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="../index.html">
+              <img src="../images/favicon.svg" alt="" />
+              <span>EarthKind Foundation</span>
+            </a>
+            <p>Backing people building a healthier planet.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="causes.html">Causes</a>
+            <a href="impact-map.html">Impact map</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            ©
+            <span data-year></span>
+            EarthKind Foundation · Community-led giving
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
