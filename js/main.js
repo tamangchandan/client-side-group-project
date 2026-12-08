@@ -289,6 +289,11 @@ $(function () {
     let params = new URLSearchParams(location.search),
       chosen = params.get('cause');
     if (chosen && campaigns().some((c) => c.id === chosen)) $('#foundation').val(chosen);
+    let member = store.current();
+    if (member) {
+      $('#supporter').val(member.name);
+      $('#email').val(member.email);
+    }
     const fields = ['foundation', 'amount', 'supporter', 'email', 'message', 'cardholder', 'cardnumber', 'expiry', 'cvv'];
     function readDonationField(id) {
       return id === 'amount'
@@ -347,6 +352,7 @@ $(function () {
         c = d.campaigns.find((x) => x.id === $('#foundation').val()),
         gift = {
           id: 'gift-' + Date.now(),
+          userId: member?.id,
           name: readDonationField('supporter'),
           email: readDonationField('email'),
           message: readDonationField('message'),
@@ -471,7 +477,14 @@ $(function () {
   if ($('#dashboard-root').length) {
     let u = requireRole('user');
     if (u) {
-      let gifts = data().donations.filter((g) => g.email.toLowerCase() === u.email.toLowerCase()),
+      let gifts = data().donations.filter(
+          (g) =>
+            g.userId === u.id ||
+            (!g.userId &&
+              String(g.email || '')
+                .trim()
+                .toLowerCase() === u.email.toLowerCase())
+        ),
         total = gifts.reduce((a, g) => a + g.amount, 0),
         ids = new Set(gifts.map((g) => g.campaignId));
       $('#welcome-name').text(u.name);
