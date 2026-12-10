@@ -3,6 +3,8 @@
   'use strict';
   const KEY = 'earthKindFoundationData';
   const SESSION_KEY = 'earthKindMember';
+  const CAUSE_MIGRATION_KEY = 'earthKindFoundationCausesV2';
+  const addedCampaignIds = ['orphanage-home', 'sheltered-housing'];
   const seed = {
     campaigns: [
       {
@@ -79,6 +81,46 @@
           ['Rescue care', 50],
           ['Habitat restoration', 35],
           ['Community programs', 15],
+        ],
+      },
+      {
+        id: 'orphanage-home',
+        name: 'Orphanage Home Support',
+        category: 'Child welfare',
+        location: 'Community-led',
+        target: 50000,
+        raised: 0,
+        summary: 'Support safe care, daily essentials, education, and wellbeing for children in an orphanage home.',
+        icon: '🌱',
+        milestones: [
+          'Daily essentials provided for children',
+          'Learning and wellbeing activities supported',
+          'Safe, welcoming shared spaces maintained',
+        ],
+        allocation: [
+          ['Care and essentials', 40],
+          ['Education and wellbeing', 35],
+          ['Home maintenance', 25],
+        ],
+      },
+      {
+        id: 'sheltered-housing',
+        name: 'Sheltered Housing Support',
+        category: 'Housing',
+        location: 'Community-led',
+        target: 50000,
+        raised: 0,
+        summary: 'Help provide safe, stable sheltered housing and practical support for residents.',
+        icon: '🏠',
+        milestones: [
+          'Safe and accessible homes maintained',
+          'Residents connected with practical support',
+          'Shared spaces kept welcoming and inclusive',
+        ],
+        allocation: [
+          ['Housing improvements', 45],
+          ['Resident support', 35],
+          ['Shared spaces', 20],
         ],
       },
     ],
@@ -162,4 +204,15 @@
     },
   };
   if (!localStorage.getItem(KEY)) save(JSON.parse(JSON.stringify(seed)));
+  if (localStorage.getItem(CAUSE_MIGRATION_KEY) !== 'complete') {
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    const missingCampaigns = seed.campaigns.filter(
+      (campaign) => addedCampaignIds.includes(campaign.id) && !stored.campaigns.some((saved) => saved.id === campaign.id)
+    );
+    if (missingCampaigns.length) {
+      stored.campaigns.push(...missingCampaigns);
+      save(stored);
+    }
+    localStorage.setItem(CAUSE_MIGRATION_KEY, 'complete');
+  }
 })();
